@@ -33,7 +33,7 @@ const S={
   <button class="resume press arr" style="--n:1" data-go><i style="--f:${Math.round((1-s/g.steps.length*.85)*100)}%"></i><span><span class="h">${esc(g.title)}</span><br><span class="mute s15">${s?`${m}, step ${s+1} of ${g.steps.length}`:`${g.course}, ${m.toLowerCase()}`}</span></span></button>
   ${courses.map((c,i)=>`<button class="course press arr ${i%2?'p':''}" style="--n:${2+i}" data-c="${c.code}"><span class="h">${c.code}</span><br>${c.name}${art(i%2)}<small>${c.experiments.length} experiments</small></button>`).join('')}
   ${apple&&!standalone()&&!store.get('tip')?`<div class="tip arr" style="--n:6"><div class="h">Keep it on your iPhone</div>In Safari, tap Share, then <b>Add to Home Screen</b>. It opens like an app and works without internet.<br><button data-tip>Hide this</button></div>`:''}
-  <div class="tip arr" style="--n:7"><div class="h">You need the AR card</div><a href="../GuideKimia-AR-card.pdf" style="color:inherit">Get the card to print</a>, or tap the cube button in a guide to use 3D without it.</div>
+  <div class="tip arr" style="--n:7"><div class="h">You need the AR card</div><a href="../print/GuideKimia-cards-A4-black-white.pdf" style="color:inherit">Get the card to print</a>, or tap the cube button in a guide to use 3D without it.</div>
   <p class="made">Created by <b>Amirul Amrin</b>. A student project, not an official Ministry of Education app. <a href="../">Website and Android app</a></p></div>`);
   e.onclick=ev=>{const c=ev.target.closest('[data-c]');if(c)go('list/'+c.dataset.c);else if(ev.target.closest('[data-go]'))go('g/'+g.id+(mode==='BEFORE'?'/ar':'/safe'));else if(ev.target.closest('[data-tip]')){store.set('tip',1);ev.target.closest('.tip').remove()}};return e},
 
