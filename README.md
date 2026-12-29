@@ -7,10 +7,11 @@ Created by **Amirul Amrin**.
 - Website: https://cubaset04.github.io/guidekimia/
 - Download the app: [GuideKimia 0.6](https://cubaset04.github.io/guidekimia/app/GuideKimia-0.6.apk)
 - Every version is in the [app](app) folder
+- iPhone and iPad: [web version](https://cubaset04.github.io/guidekimia/web/), in the [web](web) folder
 
 GuideKimia is a student project and a test version. It is not an official Ministry of Education app. Guides marked "Draft" in the app have not been checked by a lecturer yet. In the lab, your lecturer and your lab manual always come first.
 
-This repository holds the website and the app downloads, not the app's source code.
+This repository holds the website, the web version and the app downloads, not the Android app's source code. The web version finds the AR card with js-aruco2 (MIT licence, see `web/lib/LICENSE.txt`).
 
 ## Add a new version
 1. Put the app file in the `app` folder, named like `GuideKimia-0.7.apk`.
