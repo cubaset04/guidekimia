@@ -5,7 +5,7 @@ A free Android app that shows the steps of matriculation Chemistry experiments (
 Created by **Amirul Amrin**.
 
 - Website: https://cubaset04.github.io/guidekimia/
-- Download the app: [GuideKimia 0.8](https://cubaset04.github.io/guidekimia/app/GuideKimia-0.8.apk)
+- Download the app: [GuideKimia 0.9](https://cubaset04.github.io/guidekimia/app/GuideKimia-0.9.apk)
 - Every version is in the [app](app) folder
 - iPhone and iPad: no app yet. Alternatively, use the web version, see [Web AR](https://cubaset04.github.io/guidekimia/web-ar/) (files in the [web](web) folder)
 - AR card and pamphlet to print: [print page](https://cubaset04.github.io/guidekimia/print/)
@@ -15,7 +15,7 @@ GuideKimia is a student project and a test version. It is not an official Minist
 This repository holds the website, the web version and the app downloads, not the Android app's source code. The web version finds the AR card with js-aruco2 (MIT licence, see `web/lib/LICENSE.txt`).
 
 ## Add a new version
-1. Put the app file in the `app` folder, named like `GuideKimia-0.9.apk`.
+1. Put the app file in the `app` folder, named like `GuideKimia-1.0.apk`.
 2. In `index.html`, find `const VERSIONS=[` and add a line for it at the top of the list.
 3. Commit both. The download buttons then use the new version by themselves.
 
@@ -28,5 +28,6 @@ This repository holds the website, the web version and the app downloads, not th
 - `GuideKimia-0.6.apk`: `88ae37f6f161a218111101259206cda38722bf6ac192481d3d49e6b8748af33d`
 - `GuideKimia-0.7.apk`: `e99dcb6fe7a76e650391e0bb03df2e0f76c1a30cf82d35e7a5d1827d9c1df378`
 - `GuideKimia-0.8.apk`: `946e2019b33217d0ca67048b67e73b4997f33dfbbd9a4aebf8c635f6b9d41593`
+- `GuideKimia-0.9.apk`: `211ccee6c9450cfad9b36e6d09e7b2ba34c8ccfb203357f9ebc2244651c3682e`
 
 Fonts: Gabarito and Atkinson Hyperlegible Next (SIL Open Font License).
