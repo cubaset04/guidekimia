@@ -3,7 +3,7 @@
 A free Android app that shows the steps of DK014 and DK024 Chemistry experiments in 3D, with a short note on why.
 
 - Website: https://cubaset04.github.io/guidekimia/
-- Download the app: [GuideKimia 0.3](https://cubaset04.github.io/guidekimia/app/GuideKimia-0.3.apk)
+- Download the app: [GuideKimia 0.4](https://cubaset04.github.io/guidekimia/app/GuideKimia-0.4.apk)
 - Every version is in the [app](app) folder
 
 GuideKimia is a student project and a test version. It is not an official Ministry of Education app. Guides marked "Draft" in the app have not been checked by a lecturer yet. In the lab, your lecturer and your lab manual always come first.
@@ -11,7 +11,7 @@ GuideKimia is a student project and a test version. It is not an official Minist
 This repository holds the website and the app downloads, not the app's source code.
 
 ## Add a new version
-1. Put the app file in the `app` folder, named like `GuideKimia-0.4.apk`.
+1. Put the app file in the `app` folder, named like `GuideKimia-0.5.apk`.
 2. In `index.html`, find `const VERSIONS=[` and add a line for it at the top of the list.
 3. Commit both. The download buttons then use the new version by themselves.
 
@@ -19,5 +19,6 @@ This repository holds the website and the app downloads, not the app's source co
 - `GuideKimia-0.1.apk`: `50649ae41cfb73892bc3e2909e592065532b0e4f9de91989c1b6c87fa1869df2`
 - `GuideKimia-0.2.apk`: `ef9b61d4e416a197c305780e1423a59c1bdc1e0dc1379117f55c2fe4f5880035`
 - `GuideKimia-0.3.apk`: `63940949668c387f1e1f457e2f0ac6e88e9aeb966d8823193b1e9b60006bf2d2`
+- `GuideKimia-0.4.apk`: `aff466d8b5e4b5f727f93751420b87609f51447a8d0aa935f10031794dbe43e6`
 
 Fonts: Gabarito and Atkinson Hyperlegible Next (SIL Open Font License).
