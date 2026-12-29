@@ -52,11 +52,11 @@ section,footer{position:relative;padding:clamp(64px,9vw,136px) var(--gap)}
 .bar .logo svg{height:32px}
 .bar nav{display:flex;gap:inherit}.bar nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
 .bar nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-@media(max-width:820px){.bar nav{display:none}}
+@media(max-width:820px){.bar nav a:not([href="print/"]){display:none}}
 </style>
 <header class="bar">
 <a class="logo" href="#top"><svg viewBox="25 15 58 74" aria-hidden="true"><path d="M31 60q11.500-5 23 0t23 0A23 23 0 0 1 31 60z" fill="#ff7a21"/><path d="M47.500 21V37.940A23 23 0 1 0 77 60H57M60.500 21V37.940A23 23 0 0 1 69.390 42.910M43 21H65" fill="none" stroke="#3d1145" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/></svg>GuideKimia</a>
-<nav aria-label="Sections"><a href="#how">How it works</a><a href="#labs">Experiments</a><a href="#install">Install</a><a href="#versions">Versions</a><a href="#ask">Questions</a></nav>
+<nav aria-label="Sections"><a href="#how">How it works</a><a href="#labs">Experiments</a><a href="#install">Install</a><a href="#versions">Versions</a><a href="#ask">Questions</a><a href="print/">Print</a></nav>
 <a class="go s" href="#get">Download</a>
 </header>
 
@@ -235,7 +235,7 @@ details ul{padding-bottom:22px}
 <li><h3>Tap Install, then open the app</h3><p>Allow the camera, so the app can find the card. You can turn the browser permission off again now.</p></li>
 <li><h3>Lay the card on your table</h3><p>Print it at 100% size, not “fit to page”. For both sides, choose “flip on long edge”. Keep the side with the squares facing up.</p></li>
 </ol></div>
-<div class="card"><div class="scan"><button class="turn" id="turn" type="button" aria-pressed="false" aria-label="Turn the card over"><img src="img/card.webp" alt="Front of the card: four square markers with a QR code in the middle" width="900" height="634" loading="lazy"><img src="img/card-back.webp" alt="Back of the card: the GuideKimia logo above orange liquid" width="900" height="634" loading="lazy"></button><span>Card found</span></div><h3>One card for every experiment</h3><p>Tap the card to see the back. The QR code opens this website, and the four squares are for AR. A5 size, two on one A4 sheet, printed on both sides.</p><p class="tip">No printer? You can still follow every step with AR turned off.</p><div class="two2"><a class="go" href="GuideKimia-AR-card-colour.pdf" download>Colour card (PDF)</a><a class="go q" href="GuideKimia-AR-card.pdf" download>Black and white (PDF)</a></div></div>
+<div class="card"><div class="scan"><button class="turn" id="turn" type="button" aria-pressed="false" aria-label="Turn the card over"><img src="img/card.webp" alt="Front of the card: four square markers with a QR code in the middle" width="900" height="634" loading="lazy"><img src="img/card-back.webp" alt="Back of the card: the GuideKimia logo above orange liquid" width="900" height="634" loading="lazy"></button><span>Card found</span></div><h3>One card for every experiment</h3><p>Tap the card to see the back. The QR code opens this website, and the four squares are for AR. A5 size, two on one A4 sheet, printed on both sides.</p><p class="tip">No printer? You can still follow every step with AR turned off.</p><div class="two2"><a class="go" href="GuideKimia-AR-card-colour.pdf" download>Colour card (PDF)</a><a class="go q" href="GuideKimia-AR-card.pdf" download>Black and white (PDF)</a></div><p style="margin-top:18px"><a href="print/"><b>Print page</b></a>: smaller cards, four on one sheet, and a pamphlet to keep the card in.</p></div>
 </div></section>
 
 <style>

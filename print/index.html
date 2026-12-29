@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Print the GuideKimia card and pamphlet</title>
+<meta name="description" content="Free PDFs of the GuideKimia AR card and the pamphlet that holds it, in colour and in black and white, for A4 paper.">
+<meta name="author" content="Amirul Amrin">
+<meta name="theme-color" content="#ffc93c">
+<link rel="icon" href="../img/icon.svg">
+<style>
+@font-face{font-family:Gabarito;font-weight:400 900;font-display:swap;src:url(../fonts/gabarito-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020,U+20A0-20AB,U+2113}
+@font-face{font-family:Gabarito;font-weight:400 900;font-display:swap;src:url(../fonts/gabarito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:200 800;font-display:swap;src:url(../fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+2020,U+20A0-20AB,U+2113}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:200 800;font-display:swap;src:url(../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--yel:#ffc93c;--ora:#ff7a21;--pur:#3d1145;--pur2:#5b2466;--mist:#f6f0f7;--mute:#6b4f70;--red:#c3122f;--line:#3d114529;--head:Gabarito,system-ui,sans-serif;--text:"Atkinson Hyperlegible Next",system-ui,sans-serif;--go:cubic-bezier(.6,0,.15,1);--gap:clamp(16px,4.5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:#fff;color:var(--pur);font:17px/1.5 var(--text);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img{display:block;max-width:100%;height:auto}a{color:inherit}
+h2{font:800 clamp(38px,5.6vw,76px)/.96 var(--head);letter-spacing:-.03em;text-wrap:balance}
+h3{font:700 24px/1.12 var(--head);letter-spacing:-.015em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ora);outline-offset:3px}
+section,footer{position:relative;padding:clamp(64px,9vw,136px) var(--gap)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.42;max-width:34em;text-wrap:pretty}
+/* the app's button: a vessel whose liquid rises */
+.go{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;border-radius:20px;background:var(--pur);color:#fff;font:700 20px/1 var(--head);text-decoration:none;white-space:nowrap}
+.go::before{content:"";position:absolute;z-index:-1;left:-30%;width:160%;aspect-ratio:1;top:100%;border-radius:42%;background:var(--ora);transition:transform .6s var(--go)}
+.go:hover::before,.go:focus-visible::before{transform:translateY(-22px) rotate(30deg)}.go:active::before{transform:translateY(-60%) rotate(80deg)}
+.go.s{min-height:46px;padding:0 18px;border-radius:15px;font-size:17px}
+.go.o{background:var(--ora);color:var(--pur)}.go.o::before{background:var(--yel)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(14px,2.6vw,36px);height:68px;padding:0 var(--gap);background:var(--yel)}
+.logo{display:flex;align-items:center;gap:9px;margin-right:auto;font:800 23px/1 var(--head);letter-spacing:-.02em;text-decoration:none;min-height:44px}.logo svg{height:32px}
+.bar a:not(.logo){display:flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
+h1{font:800 clamp(46px,7vw,100px)/.94 var(--head);letter-spacing:-.04em;text-wrap:balance}
+section{padding-block:clamp(52px,7vw,104px)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,6vw,96px);align-items:center}
+.lead{margin-top:20px}.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.btns .go{font-size:18px;padding:0 22px}
+.q{background:#fff;color:var(--pur);box-shadow:inset 0 0 0 3px var(--pur)}.q::before{background:var(--yel)}
+.top{background:var(--yel);padding-bottom:0;overflow:clip}.top .pair{align-items:end}.top .pair>div{padding-bottom:clamp(40px,7vw,104px)}
+.top img{width:min(100%,420px);margin-inline:auto;border-radius:10px 10px 0 0}
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sheets img{border:2px solid var(--line);border-radius:4px}.sheets figcaption{margin-top:8px;color:var(--mute);font-size:16px}
+.cover{border-radius:8px}
+.facts{margin-top:22px;display:grid;gap:8px}.facts li{padding-left:22px;position:relative}.facts li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--ora)}
+.mist{background:var(--mist)}.count{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:26px;font:700 22px/1.2 var(--head)}
+.count input{width:4.2em;height:60px;border:3px solid var(--pur);border-radius:16px;background:#fff;color:var(--pur);font:800 28px/1 var(--head);text-align:center}
+#sum{margin-top:20px;font-size:20px;max-width:30em}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:14px 12px 14px 0;border-top:2px solid var(--line);vertical-align:top}th{font:700 19px/1.2 var(--head)}tr:first-child>*{border-top:0}
+.make{counter-reset:s;margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px 40px}.make li{counter-increment:s}
+.make li::before{content:counter(s);width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--yel);font:800 20px/1 var(--head);margin-bottom:12px}.make p{margin-top:5px}
+footer{background:var(--pur);color:#fff;padding-block:40px}footer .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:820px){.pair{grid-template-columns:minmax(0,1fr)}.top .pair>div{padding-bottom:0}.flip>:first-child{order:2}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="logo" href="../"><svg viewBox="25 15 58 74" aria-hidden="true"><path d="M31 60q11.500-5 23 0t23 0A23 23 0 0 1 31 60z" fill="#ff7a21"/><path d="M47.500 21V37.940A23 23 0 1 0 77 60H57M60.500 21V37.940A23 23 0 0 1 69.390 42.910M43 21H65" fill="none" stroke="#3d1145" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/></svg>GuideKimia</a><a href="../">Back to website</a></header>
+<main>
+<section class="top"><div class="in pair"><div><h1>Print your card and pamphlet</h1><p class="lead">The card makes the 3D apparatus appear. The pamphlet protects the card and explains how to start. Both are free, for normal A4 paper.</p><div class="btns"><a class="go" href="#card">Get the card</a><a class="go q" href="#pamphlet">Get the pamphlet</a></div></div><img src="open.webp" width="900" height="1273" alt="The open pamphlet: four steps to start at the top, and the AR card tucked into a purple panel below"></div></section>
+<section id="card"><div class="in pair"><div class="sheets"><figure><img src="cards-front.webp" width="640" height="905" alt="A4 sheet with the fronts of four cards"><figcaption>Page 1, the fronts</figcaption></figure><figure><img src="cards-back.webp" width="640" height="905" alt="A4 sheet with the backs of four cards"><figcaption>Page 2, the backs</figcaption></figure></div>
+<div><h2>AR card</h2><p class="lead">One A4 sheet makes four cards. This is the card that fits the pamphlet.</p><ul class="facts"><li>A6 when cut, 105 × 148 mm</li><li>One card works for every experiment</li><li>Both versions scan the same way</li></ul><div class="btns"><a class="go" href="GuideKimia-cards-A4-colour.pdf" download>Colour cards (PDF)</a><a class="go q" href="GuideKimia-cards-A4-black-white.pdf" download>Black and white (PDF)</a></div></div></div></section>
+<section id="pamphlet" class="mist"><div class="in pair flip"><div><h2>Pamphlet</h2><p class="lead">One A4 sheet makes one pamphlet. Fold it once and tuck the card inside. You can scan the card without taking it out.</p><ul class="facts"><li>A5 when folded, 148 × 210 mm</li><li>Four short slits hold the corners of the card</li></ul><div class="btns"><a class="go" href="GuideKimia-pamphlet-A4-colour.pdf" download>Colour pamphlet (PDF)</a><a class="go q" href="GuideKimia-pamphlet-A4-black-white.pdf" download>Black and white (PDF)</a></div></div><img class="cover" src="front.webp" width="900" height="637" alt="Front cover of the pamphlet, with the GuideKimia logo on a pattern of lab glassware"></div></section>
+<section><div class="in pair" style="align-items:start"><div><h2>How many sheets?</h2><div class="count"><label for="n">Students</label><input id="n" type="number" inputmode="numeric" min="1" max="999" value="17"></div><p id="sum" role="status">For 17 students, print the card file 5 times and the pamphlet file 17 times. That is 22 sheets of A4, with 3 cards to spare.</p></div>
+<table><tr><th scope="row">Print settings</th><td>A4, actual size (100%), both sides, flip on long edge. Not “fit to page”.</td></tr><tr><th scope="row">Card paper</th><td>260 gsm matte art card. Shiny paper reflects light, and the camera may miss the squares.</td></tr><tr><th scope="row">Pamphlet paper</th><td>128 to 160 gsm matte paper</td></tr></table></div></section>
+<section class="mist"><div class="in"><h2>Put it together</h2><ol class="make"><li><h3>Check the size</h3><p>The “Print check” line on the card should measure 40 mm.</p></li><li><h3>Cut the cards</h3><p>Follow the dashed lines, one down and one across.</p></li><li><h3>Cut the four slits</h3><p>Use a craft knife on a cutting mat, and keep your fingers away from the blade.</p></li><li><h3>Fold and tuck</h3><p>Fold at the small marks with the cover facing out. Slide in the card corners, squares facing up.</p></li></ol><p style="margin-top:34px;max-width:44em">Print and scan one card before you print many. Want bigger 3D? The larger A5 card also works, but it does not fit the pamphlet: <a href="../GuideKimia-AR-card-colour.pdf" download>colour</a> or <a href="../GuideKimia-AR-card.pdf" download>black and white</a>.</p></div></section>
+</main>
+<footer><div class="in"><span>Created by Amirul Amrin</span><span>A student project. Not an official Ministry of Education app.</span><a href="../">Back to GuideKimia</a></div></footer>
+<script>
+const n=document.getElementById('n'),pl=(k,a,b)=>k+' '+(k===1?a:b);
+n.oninput=()=>{const s=Math.floor(+n.value);if(!(s>0&&s<1000)){document.getElementById('sum').textContent='Type a number from 1 to 999.';return}const c=Math.ceil(s/4),x=c*4-s;document.getElementById('sum').textContent=`For ${pl(s,'student','students')}, print the card file ${pl(c,'time','times')} and the pamphlet file ${pl(s,'time','times')}. That is ${c+s} sheets of A4, with ${x?pl(x,'card','cards'):'no cards'} to spare.`};
+</script>
+</body>
+</html>

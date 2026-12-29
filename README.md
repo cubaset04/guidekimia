@@ -8,6 +8,7 @@ Created by **Amirul Amrin**.
 - Download the app: [GuideKimia 0.6](https://cubaset04.github.io/guidekimia/app/GuideKimia-0.6.apk)
 - Every version is in the [app](app) folder
 - iPhone and iPad: [web version](https://cubaset04.github.io/guidekimia/web/), in the [web](web) folder
+- AR card and pamphlet to print: [print page](https://cubaset04.github.io/guidekimia/print/)
 
 GuideKimia is a student project and a test version. It is not an official Ministry of Education app. Guides marked "Draft" in the app have not been checked by a lecturer yet. In the lab, your lecturer and your lab manual always come first.
 
