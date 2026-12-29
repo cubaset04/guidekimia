@@ -55,7 +55,7 @@ section,footer{position:relative;padding:clamp(64px,9vw,136px) var(--gap)}
 </style>
 <header class="bar">
 <a class="logo" href="#top"><svg viewBox="25 15 58 74" aria-hidden="true"><path d="M31 60q11.500-5 23 0t23 0A23 23 0 0 1 31 60z" fill="#ff7a21"/><path d="M47.500 21V37.940A23 23 0 1 0 77 60H57M60.500 21V37.940A23 23 0 0 1 69.390 42.910M43 21H65" fill="none" stroke="#3d1145" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/></svg>GuideKimia</a>
-<nav aria-label="Sections"><a href="#how">How it works</a><a href="#labs">Experiments</a><a href="#install">Install</a><a href="#ask">Questions</a></nav>
+<nav aria-label="Sections"><a href="#how">How it works</a><a href="#labs">Experiments</a><a href="#install">Install</a><a href="#versions">Versions</a><a href="#ask">Questions</a></nav>
 <a class="go s" href="#get">Download</a>
 </header>
 
@@ -232,6 +232,30 @@ details ul{padding-bottom:22px}
 </div></section>
 
 <style>
+#versions{background:var(--mist);overflow-x:clip}
+.vers{margin-top:clamp(22px,3vw,40px)}
+.vers>li,#older>li{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr) auto;gap:10px clamp(20px,4vw,64px);align-items:start;padding:clamp(24px,3vw,40px) 0;border-top:2px solid var(--pur)}
+.vers b,.old b{font:800 clamp(56px,8vw,112px)/.8 var(--head);letter-spacing:-.05em}
+.old b{color:var(--ora)}
+.vers div>p,.old div>p{margin-top:4px;color:var(--mute)}
+.vers div ul,.old div ul{margin-top:12px;display:grid;gap:6px}
+.vers div li,.old div li{position:relative;padding-left:22px}.vers div li::before,.old div li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:13px;border-radius:50% 50% 50% 50%/65% 65% 38% 38%;background:var(--ora)}
+.go.q{background:#fff;color:var(--pur);box-shadow:inset 0 0 0 2.500px var(--pur)}
+.old{display:grid;grid-template-rows:1fr;transition:grid-template-rows .7s var(--go),visibility 0s}.old>ul{overflow:hidden}
+.old.shut{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--go),visibility 0s .5s}
+.old .hint{padding:0 0 26px;max-width:44em}
+#more{margin-top:6px;min-height:56px}
+#ask{padding-top:clamp(64px,9vw,136px)!important}
+@media(max-width:760px){.vers>li,#older>li{grid-template-columns:minmax(0,1fr);gap:16px}.vers .go,.old .go{justify-self:start}}
+</style>
+<section id="versions"><div class="in">
+<h2>All versions</h2>
+<ul class="vers" id="newest"><li><b>0.3</b><div><h3>Newest version</h3></div><a class="go s" href="app/GuideKimia-0.3.apk" download>Download, 54 MB</a></li></ul>
+<div class="old" id="old"><ul><li style="display:block;padding:0;border:0"><ul id="older"><li><a href="app/GuideKimia-0.2.apk" download>GuideKimia 0.2</a></li><li><a href="app/GuideKimia-0.1.apk" download>GuideKimia 0.1</a></li></ul></li><li class="hint" style="display:block;border:0">Older versions are kept so you can see how the app has grown. Use the newest one for your lab. To go back to an older one, uninstall the app first.</li></ul></div>
+<button class="go" id="more" type="button" aria-expanded="true" aria-controls="old">Hide older versions</button>
+</div></section>
+
+<style>
 #ask{padding-top:0}
 #ask .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px)}
 #ask details p{padding:0 40px 24px 0;max-width:42em}#ask summary{font-size:clamp(20px,2vw,25px)}
@@ -255,7 +279,6 @@ details ul{padding-bottom:22px}
 #get .two{display:grid;gap:12px;justify-items:start}
 #get .no{display:inline-flex;align-items:center;min-height:60px;padding:0 26px;border-radius:20px;border:2.500px dashed var(--pur);font:700 20px/1.1 var(--head)}
 #soon{min-height:1.500em;font-weight:700}
-.vers{--line:#3d1145;margin-top:clamp(28px,4vw,52px)}.vers li{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:4px 20px;align-items:center;min-height:48px}.vers li span{color:var(--pur);white-space:normal}.vers a{display:flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}@media(max-width:620px){.vers li{grid-template-columns:minmax(0,1fr)}}
 .word{display:block;width:100%;margin-top:clamp(36px,6vw,84px);overflow:visible}
 .word text{font:800 200px/1 var(--head);letter-spacing:-.045em}
 .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;margin-top:26px;padding-top:18px;border-top:2px solid var(--pur);font-size:15px}
@@ -266,8 +289,7 @@ details ul{padding-bottom:22px}
 </style>
 <footer id="get"><div class="sea" aria-hidden="true"><svg class="far" viewBox="0 0 2400 150" preserveAspectRatio="none"><path d="M0 60q150-60 300 0t300 0 300 0 300 0 300 0 300 0 300 0 300 0V150H0z" fill="#ff7a21"/></svg><svg viewBox="0 0 2400 150" preserveAspectRatio="none"><path d="M0 60q150-60 300 0t300 0 300 0 300 0 300 0 300 0 300 0 300 0V150H0z" fill="#ff7a21"/></svg></div><div class="in">
 <div class="top"><h2>Ready for your next lab?</h2>
-<div class="two"><a class="go" data-get="apk" href="app/GuideKimia-0.3.apk" download>Download for Android</a><span class="no">Not available for iPhone</span><p>Free. No account needed. About 54 MB.</p><p id="soon" role="status"></p></div></div>
-<details class="vers"><summary>All versions</summary><ul id="all"><li><b>0.3 (newest)</b><a href="app/GuideKimia-0.3.apk" download>Download, 54 MB</a></li></ul></details>
+<div class="two"><a class="go" data-get="apk" href="app/GuideKimia-0.3.apk" download>Download for Android</a><span class="no">Not available for iPhone</span><p>Free. No account needed. About 54 MB. <a href="#versions">See all versions</a></p><p id="soon" role="status"></p></div></div>
 <svg class="word" viewBox="0 0 1000 178" role="img" aria-label="GuideKimia"><defs><clipPath id="wc"><text x="-8" y="156" textLength="1010" lengthAdjust="spacingAndGlyphs">GuideKimia</text></clipPath></defs>
 <g clip-path="url(#wc)"><rect width="1010" height="210" x="-5" fill="#ff9a4d"/><g id="fill" transform="translate(0 190)"><path d="M-600 0q75-22 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0V260H-600z" fill="#3d1145"/><circle cx="-70" r="6" fill="#ff7a21" style="--t:3.4s;--d:-1s"/><circle cx="62" r="8" fill="#ff7a21" style="--t:4s;--d:-2s"/><circle cx="175" r="5" fill="#ff7a21" style="--t:3s;--d:-0.3s"/><circle cx="300" r="8" fill="#ff7a21" style="--t:4.4s;--d:-1.6s"/><circle cx="420" r="6" fill="#ff7a21" style="--t:3.6s;--d:-2.8s"/><circle cx="545" r="9" fill="#ff7a21" style="--t:4.2s;--d:-0.8s"/><circle cx="690" r="6" fill="#ff7a21" style="--t:3.2s;--d:-1.9s"/><circle cx="800" r="8" fill="#ff7a21" style="--t:3.9s;--d:-0.2s"/></g></g></svg>
 <div class="end"><span>GuideKimia 0.3, test version</span><span>A student project for DK014 and DK024. Not an official Ministry of Education app.</span><button type="button" id="halt">Pause animation</button></div>
@@ -278,11 +300,16 @@ details ul{padding-bottom:22px}
 {
 // To add a version: put the file in the app folder, then add a line at the top of this list. The buttons use the first line.
 const VERSIONS=[
-{v:'0.3',date:'29 December 2026',file:'app/GuideKimia-0.3.apk',size:'54 MB',about:'All 8 experiments, with Before lab and During lab.'},
+{v:'0.3',date:'29 December 2026',file:'app/GuideKimia-0.3.apk',size:'54 MB',title:'Before lab and During lab',new:['Switch between getting ready and doing the real experiment','3D scenes on every step, with a Bunsen burner and burning dishes','“Put the phone down” shows only during the lab']},
+{v:'0.2',date:'29 December 2026',file:'app/GuideKimia-0.2.apk',size:'54 MB',title:'All 8 experiments',new:['17 more guides, for DK014 and DK024','Spinning 3D molecules and timers for waiting steps','Extra safety ticks for each experiment']},
+{v:'0.1',date:'29 December 2026',file:'app/GuideKimia-0.1.apk',size:'54 MB',title:'The first release',new:['Acid titration in 12 steps, DK014 Experiment 2, Part B','AR with one printed card','“Why?” notes, a safety checklist and steps read aloud']},
 ];
 const $=i=>document.getElementById(i);
 for(const a of document.querySelectorAll('[data-get]')){a.href=VERSIONS[0].file;a.addEventListener('click',()=>{$('soon').textContent='Your download is starting. When it finishes, open the file to install it.'})}
-$('all').innerHTML=VERSIONS.map((x,i)=>`<li><b>${x.v}${i?'':' (newest)'}</b><span>${x.date}. ${x.about}</span><a href="${x.file}" download>Download, ${x.size}</a></li>`).join('');
+const row=x=>`<li><b>${x.v}</b><div><h3>${x.title}</h3><p>${x.date}</p><ul>${x.new.map(n=>`<li>${n}</li>`).join('')}</ul></div><a class="go s${x===VERSIONS[0]?'':' q'}" href="${x.file}" download aria-label="Download version ${x.v}">Download, ${x.size}</a></li>`;
+$('newest').innerHTML=row(VERSIONS[0]);$('older').innerHTML=VERSIONS.slice(1).map(row).join('');
+const more=on=>{$('more').setAttribute('aria-expanded',on);$('more').textContent=on?'Hide older versions':`Show ${VERSIONS.length-1} older versions`;$('old').classList.toggle('shut',!on);$('old').inert=!on};
+more(false);$('more').onclick=()=>more($('more').getAttribute('aria-expanded')==='false');$('more').hidden=VERSIONS.length<2;
 
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rm=e=>{for(const x of document.querySelectorAll(e))x.classList.remove('pre')};
 let moving=!calm;const has=['tit','vol','ch4','drops'];

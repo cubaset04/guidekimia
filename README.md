@@ -16,6 +16,8 @@ This repository holds the website and the app downloads, not the app's source co
 3. Commit both. The download buttons then use the new version by themselves.
 
 ## File check (SHA-256)
+- `GuideKimia-0.1.apk`: `50649ae41cfb73892bc3e2909e592065532b0e4f9de91989c1b6c87fa1869df2`
+- `GuideKimia-0.2.apk`: `ef9b61d4e416a197c305780e1423a59c1bdc1e0dc1379117f55c2fe4f5880035`
 - `GuideKimia-0.3.apk`: `63940949668c387f1e1f457e2f0ac6e88e9aeb966d8823193b1e9b60006bf2d2`
 
 Fonts: Gabarito and Atkinson Hyperlegible Next (SIL Open Font License).
