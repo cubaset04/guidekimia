@@ -2,6 +2,8 @@
 
 A free Android app that shows the steps of DK014 and DK024 Chemistry experiments in 3D, with a short note on why.
 
+Created by **Amirul Amrin**.
+
 - Website: https://cubaset04.github.io/guidekimia/
 - Download the app: [GuideKimia 0.5](https://cubaset04.github.io/guidekimia/app/GuideKimia-0.5.apk)
 - Every version is in the [app](app) folder
