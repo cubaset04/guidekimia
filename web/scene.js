@@ -99,8 +99,10 @@ class Scene{
   if(this.flat){this.q=null;perspective(this.proj,36,w/h,1,100);const up=identity(mat());translate(up,this.side||0,this.covered-.1,0);mul(this.proj,up,this.proj);
    const tall=has('BURETTE')||has('PIPETTE')||has('POUR')||has('WATER_POT'),wide=has('CELL')||has('PLATING')||has('PH_METER')||(s.tubes||[]).length>4;
    const r=(tall?28:wide?25:21),e=tall?4.3:3,y=this.yaw,x=this.pitch;lookAt(this.viewM,1.2+sin(y)*cos(x)*r,e+sin(x)*r,cos(y)*cos(x)*r,1.2,e,0);return true}
-  const p=this.pose;if(!p||now-p.time>LOST){this.q=null;return false}
-  if(!this.q){this.q=p.q.slice();this.t=p.t.slice()}else{const k=.3;this.q=Card.blend(this.q,p.q,k);for(let i=0;i<3;i++)this.t[i]+=(p.t[i]-this.t[i])*k}
+  const p=this.pose;if(!p){this.q=null;return false}
+  // When the card goes out of view, keep the apparatus where it was, and inside the screen.
+  const held=now-p.time>LOST,off=held?Card.nudge(p,1.2,has('BURETTE')||has('PIPETTE')||has('POUR')||has('WATER_POT')?4.3:2.4,w,h,this.covered,this.side||0):[0,0];
+  if(!this.q){this.q=p.q.slice();this.t=p.t.slice()}else{const k=held?.12:.3;this.q=Card.blend(this.q,p.q,k);for(let i=0;i<3;i++)this.t[i]+=(p.t[i]+(off[i]||0)-this.t[i])*k}
   this.proj.set(Card.projection(p.f,p.w,p.h,w,h,40,6000));mul(this.viewM,Card.view(this.q,this.t),SCENE_TO_CARD);return true}
  paint(n,c,o){const g=this.g,m=this.b[n];o=o||{};mul(this.mv,this.viewM,this.model);mul(this.mvp,this.proj,this.mv);
   g.uniformMatrix4fv(this.u.uMvp,false,this.mvp);g.uniformMatrix4fv(this.u.uMv,false,this.mv);g.uniform4fv(this.u.uColour,c);g.uniform1f(this.u.uGlass,o.glass||0);g.uniform1f(this.u.uCut,o.cut===undefined?100:o.cut);g.uniform1f(this.u.uLit,o.lit===undefined?1:o.lit);
@@ -196,5 +198,8 @@ class Scene{
   middle();scale(m,.56,.56,.56);this.paint('ball',rgb(md.centre))}
 }
 const dishX=i=>X+(i*2-1)*1.15,gap=s=>s.show.includes('BATH')?.8:s.tubes.length>4?.88:GAP,tubeX=(s,i)=>X+(i-(s.tubes.length-1)/2)*gap(s);
+/** How far to move the apparatus (right, down, in mm) so that its middle stays in the free part of the screen. */
+Card.nudge=(p,x,y,w,h,midY,midX)=>{const v=Card.view(p.q,p.t),c=SCENE_TO_CARD,a=[0,1,2].map(i=>c[i]*x+c[4+i]*y+c[12+i]),e=[0,1,2].map(i=>v[i]*a[0]+v[4+i]*a[1]+v[8+i]*a[2]+v[12+i]),far=-e[2];if(far<40)return[0,0];
+ const m=Card.projection(p.f,p.w,p.h,w,h,40,6000),sx=m[0]*e[0]/far,sy=m[5]*e[1]/far;return[(clamp(sx,midX-(midX?.06:.3),midX+(midX?.06:.3))-sx)*far/m[0],-(clamp(sy,midY-.2,midY+.2)-sy)*far/m[5]]};
 window.Scene=Scene;window.Card=Card;window.LOST_MS=LOST;
 })();

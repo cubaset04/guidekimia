@@ -95,6 +95,8 @@ function ar(g){
  const video=$('video',e),canvas=$('canvas',e),dock=$('.dock',e),tags=$('.tags',e),sheetAsk=$('[data-s=ask]',e),sheetHelp=$('[data-s=help]',e),why=$('.why',e);
  let scene=null;try{scene=new Scene(canvas)}catch(x){say('3D could not start on this browser. The steps still work.')}
  if(scene)scene.still=calm.matches;
+ /** Once the card has been found, the 3D stays, even when the card goes out of view. */
+ const held=()=>card==='lost'&&!!lastPose;
  const down=()=>mode==='DURING'&&!!g.steps[step].down;
 
  function size(){const d=Math.min(2,devicePixelRatio||1),w=e.clientWidth,h=e.clientHeight;if(!w)return;const a=Math.round(w*d),b=Math.round(h*d);if(canvas.width!==a||canvas.height!==b){canvas.width=a;canvas.height=b}if(scene){const side=w>h&&h<521;scene.side=side?-.5:0;scene.covered=side?0:dock.offsetHeight/h}}
@@ -108,10 +110,10 @@ function ar(g){
   if(mode==='BEFORE'){z.innerHTML=`<p class="mute s16" style="margin-bottom:12px">In the lab you wait ${label}s here.</p>`;return}
   const left=Math.max(0,Math.ceil(ms/1000)),t=here&&timer.end&&left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} left`:here&&timer.done?'Time is up':`Start ${label} timer`;let b=$('.timer',z);if(!b){z.innerHTML='<button class="timer press" data-act="timer"></button>';b=$('.timer',z)}if(b.textContent!==t)b.textContent=t;b.disabled=!!(here&&timer.end&&left)}
  function refresh(){const d=down(),s=g.steps[step];if(!started&&(flat||(confirmed&&(d||card!=='never'))))started=true;const working=started&&(flat||confirmed);
-  e.classList.toggle('flat',flat);e.classList.toggle('down',started&&d);const st=$('.stat',e),t=d&&started?'Phone down':flat?'AR off':card==='seen'?'Card found':card==='lost'?'Point at the card':'Find the card';if(st.textContent!==t)st.textContent=t;st.classList.toggle('lost',card==='lost');
+  e.classList.toggle('flat',flat);e.classList.toggle('down',started&&d);const st=$('.stat',e),t=d&&started?'Phone down':flat?'AR off':card==='seen'?'Card found':held()?'Holding 3D':card==='lost'?'Point at the card':'Find the card';if(st.textContent!==t)st.textContent=t;st.classList.toggle('lost',card==='lost');
   const msg=(working&&s.warning?`<div class="alarm">${icon('warn')}<span>${esc(s.warning)}</span></div>`:'')+(started&&d?'<div class="pdown"><div class="h">Put the phone down</div><p>Read this step, then use both hands. Tap Done when you have finished.</p></div>':'');const m=$('.msg',e);if(m.dataset.k!==msg){m.dataset.k=msg;m.innerHTML=msg}
-  dock.classList.toggle('off',!working);$('.bur',e).style.visibility=d?'hidden':'';$('.find',e).toggleAttribute('hidden',!(confirmed&&!flat&&!d&&card!=='seen'&&stream));sheetAsk.classList.toggle('off',confirmed);
-  const showHelp=help&&!flat&&!d;sheetHelp.classList.toggle('off',!showHelp);if(showHelp)$('.h',sheetHelp).textContent=card==='lost'?'Card out of view':'Can’t see the card';
+  dock.classList.toggle('off',!working);$('.bur',e).style.visibility=d?'hidden':'';$('.find',e).toggleAttribute('hidden',!(confirmed&&!flat&&!d&&card!=='seen'&&!held()&&stream));sheetAsk.classList.toggle('off',confirmed);
+  const showHelp=help&&!flat&&!d;sheetHelp.classList.toggle('off',!showHelp);if(showHelp)$('.h',sheetHelp).textContent='Can’t see the card';
   const c=$('[data-act=cube]',e);c.classList.toggle('on',flat);c.setAttribute('aria-label',flat?'Switch AR on':'Switch AR off');if(scene)scene.hidden=d}
 
  async function camera(){if(stream||asking||flat||down()||!confirmed)return;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){goFlat(true);say(apple?'Open this page in Safari to use the camera. Here is the 3D version.':'This browser cannot use the camera, so here is the 3D version');return}
@@ -124,15 +126,15 @@ function ar(g){
   const vw=video.videoWidth,vh=video.videoHeight,k=Math.min(1,960/Math.max(vw,vh)),w=Math.round(vw*k),h=Math.round(vh*k),c=look.c||(look.c=document.createElement('canvas'));if(c.width!==w||c.height!==h){c.width=w;c.height=h;look.x=c.getContext('2d',{willReadFrequently:true})}
   look.x.drawImage(video,0,0,w,h);const b=look.x.getImageData(0,0,w,h).data.buffer;busy=true;worker.postMessage({buf:b,w,h,time:now},[b])}
  look.last=0;
- function loop(){if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now();if(confirmed&&!flat&&!down())look(now);if(!scene)return;const at=scene.draw(),d=canvas.width/(e.clientWidth||1),W=e.clientWidth,mid=!!g.steps[step].names,show=!down()&&(flat||card==='seen');
+ function loop(){if(!alive)return;raf=requestAnimationFrame(loop);const now=performance.now();if(confirmed&&!flat&&!down())look(now);if(!scene)return;const at=scene.draw(),d=canvas.width/(e.clientWidth||1),W=e.clientWidth,mid=!!g.steps[step].names,show=!down()&&(flat||card==='seen'||held());
   tag.forEach((t,i)=>{const x=at[i*2]/d,y=at[i*2+1]/d;if(!show||isNaN(x)||isNaN(y)){t.style.visibility='hidden';return}const px=Math.max(10,Math.min(W-t.w-10,x+(mid?-t.w/2:10)));t.style.transform=`translate(${px.toFixed(1)}px,${(y-16).toFixed(1)}px)`;t.style.visibility='visible'})}
- const tick=setInterval(()=>{const now=performance.now();if(confirmed&&!flat&&!down()&&stream&&!document.hidden){const gone=now-(lastPose?Math.max(lastPose.time,began):began),was=card;if(lastPose&&gone<LOST_MS)card='seen';else if(card==='seen')card='lost';if(card==='seen')help=false;else if(gone>7000)help=true;if(was!==card||help!==helped){helped=help;refresh();if(was==='never')size()}}
+ const tick=setInterval(()=>{const now=performance.now();if(confirmed&&!flat&&!down()&&stream&&!document.hidden){const gone=now-(lastPose?Math.max(lastPose.time,began):began),was=card;if(lastPose&&gone<LOST_MS)card='seen';else if(card==='seen')card='lost';if(card==='seen')help=false;else if(!lastPose&&gone>7000)help=true;if(was!==card||help!==helped){helped=help;refresh();if(was==='never')size()}}
   if(timer.end){if(Date.now()>=timer.end){timer.end=0;timer.done=true;say('Time is up');ring()}slot()}},150);
  function ring(){if(!beep)return;const t=beep.currentTime;for(let i=0;i<4;i++){const o=beep.createOscillator(),v=beep.createGain();o.frequency.value=i%2?988:784;v.gain.setValueAtTime(.0001,t+i*.35);v.gain.exponentialRampToValueAtTime(.35,t+i*.35+.03);v.gain.exponentialRampToValueAtTime(.0001,t+i*.35+.3);o.connect(v).connect(beep.destination);o.start(t+i*.35);o.stop(t+i*.35+.32)}}
  function speak(){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(g.steps[step].say);u.lang='en-GB';u.rate=.95;speechSynthesis.speak(u)}
  async function awake(){try{if(navigator.wakeLock&&!document.hidden)wake=await navigator.wakeLock.request('screen')}catch(x){}}
- const vis=()=>{if(document.hidden){if(scene)scene.pose=null}else{awake();began=performance.now();if(stream)video.play().catch(()=>{});else camera()}};document.addEventListener('visibilitychange',vis);
- const move=d=>{const was=down();step+=d;if(was!==down()){lastPose=null;help=false;began=performance.now();if(card==='seen')card='lost';if(scene)scene.pose=null;if(down())stop();else camera()}setStep(d)};
+ const vis=()=>{if(!document.hidden){awake();began=performance.now();if(stream)video.play().catch(()=>{});else camera()}};document.addEventListener('visibilitychange',vis);
+ const move=d=>{const was=down();step+=d;if(was!==down()){help=false;began=performance.now();if(card==='seen')card='lost';if(down())stop();else camera()}setStep(d)};
  const act={leave:()=>home(),other:()=>{swap('#/list/'+g.course)},scan(){confirmed=true;refresh();size();awake();camera()},noar(){confirmed=true;goFlat(true);awake()},cube(){if(!flat){confirmed=true;goFlat(true)}else goFlat(false)},
   voice(b){if(!window.speechSynthesis){say('Voice is not ready on this phone');return}voice=!voice;b.classList.toggle('on',voice);b.setAttribute('aria-label',voice?'Stop reading aloud':'Read steps aloud');if(voice)speak();else speechSynthesis.cancel()},
   prev(){if(step)move(-1)},next(){if(step<n-1)move(1);else{keep(g,0);swap('#/done/'+g.id)}},why(){why.classList.add('on');$('.why button',e).focus({preventScroll:true})},shut(){why.classList.remove('on')},
