@@ -201,6 +201,8 @@ details li{display:flex;justify-content:space-between;gap:16px;padding:9px 0}det
 details ul{padding-bottom:22px}
 .note{margin-top:22px;max-width:46em;color:var(--mute)}
 @media(max-width:760px){.lab .in{grid-template-columns:minmax(0,1fr)}.lab img{max-height:230px;margin-top:18px}}
+/* Phones only: two sections are hidden to keep the page short. Delete the next line to bring them back. */
+@media(max-width:760px){#how,#modes{display:none}#labs .lab:first-child{--mute:var(--pur);background:var(--ora)}#labs .lab:first-child *{opacity:1}}
 </style>
 <section id="labs" aria-label="Experiments">
 <div class="lab y"><div class="in"><div><h2 class="big">DK014</h2><p>Chemistry 1, 4 experiments</p><img src="img/ch4.webp" data-move="img/ch4-move.webp" alt="3D model of methane from the app" width="300" height="281" loading="lazy"></div><div id="e1"></div></div></div>
