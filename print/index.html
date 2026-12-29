@@ -35,7 +35,7 @@ section,footer{position:relative;padding:clamp(64px,9vw,136px) var(--gap)}
 
 .bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(14px,2.6vw,36px);height:68px;padding:0 var(--gap);background:var(--yel)}
 .logo{display:flex;align-items:center;gap:9px;margin-right:auto;font:800 23px/1 var(--head);letter-spacing:-.02em;text-decoration:none;min-height:44px}.logo svg{height:32px}
-.bar a:not(.logo){display:flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px}
+.bar nav{display:flex;gap:inherit}.bar nav a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}.bar nav a:hover,.bar [aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}@media(max-width:480px){.bar{gap:18px}.logo{font-size:0;gap:0}}
 h1{font:800 clamp(46px,7vw,100px)/.94 var(--head);letter-spacing:-.04em;text-wrap:balance}
 section{padding-block:clamp(52px,7vw,104px)}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,6vw,96px);align-items:center}
@@ -57,7 +57,7 @@ footer{background:var(--pur);color:#fff;padding-block:40px}footer .in{display:fl
 </style>
 </head>
 <body>
-<header class="bar"><a class="logo" href="../"><svg viewBox="25 15 58 74" aria-hidden="true"><path d="M31 60q11.500-5 23 0t23 0A23 23 0 0 1 31 60z" fill="#ff7a21"/><path d="M47.500 21V37.940A23 23 0 1 0 77 60H57M60.500 21V37.940A23 23 0 0 1 69.390 42.910M43 21H65" fill="none" stroke="#3d1145" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/></svg>GuideKimia</a><a href="../">Back to website</a></header>
+<header class="bar"><a class="logo" href="../"><svg viewBox="25 15 58 74" aria-hidden="true"><path d="M31 60q11.500-5 23 0t23 0A23 23 0 0 1 31 60z" fill="#ff7a21"/><path d="M47.500 21V37.940A23 23 0 1 0 77 60H57M60.500 21V37.940A23 23 0 0 1 69.390 42.910M43 21H65" fill="none" stroke="#3d1145" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/></svg>GuideKimia</a><nav aria-label="Pages"><a href="../">Home</a><a href="../web-ar/">Web AR</a><a href="./" aria-current=page>Print</a></nav></header>
 <main>
 <section class="top"><div class="in pair"><div><h1>Print your card and pamphlet</h1><p class="lead">The card makes the 3D apparatus appear. The pamphlet protects the card and explains how to start. Both are free, for normal A4 paper.</p><div class="btns"><a class="go" href="#card">Get the card</a><a class="go q" href="#pamphlet">Get the pamphlet</a></div></div><img src="open.webp" width="900" height="1273" alt="The open pamphlet: four steps to start at the top, and the AR card tucked into a purple panel below"></div></section>
 <section id="card"><div class="in pair"><div class="sheets"><figure><img src="cards-front.webp" width="640" height="905" alt="A4 sheet with the fronts of four cards"><figcaption>Page 1, the fronts</figcaption></figure><figure><img src="cards-back.webp" width="640" height="905" alt="A4 sheet with the backs of four cards"><figcaption>Page 2, the backs</figcaption></figure></div>
