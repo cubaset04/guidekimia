@@ -9,7 +9,7 @@ let mode=store.get('mode')==='DURING'?'DURING':'BEFORE';
 const key=g=>(mode==='BEFORE'?'ready_':'step_')+g.id,saved=g=>Math.min(g.steps.length-1,Math.max(0,parseInt(store.get(key(g))||'0',10)||0));
 const keep=(g,s)=>{store.set(key(g),s);store.set('last',g.id)};
 
-const P={back:'M15 5l-7 7 7 7',close:'M6 6l12 12M18 6L6 18',sound:'M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11',cube:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',warn:'M12 3.5L22 20H2zM12 10v4.5M12 17.3v.1',play:'M8 5l11 7-11 7z',eye:'M2 12q10-15 20 0q-10 15-20 0zM12 9a3 3 0 1 0 .01 0z',pen:'M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5',tick:'M5 12.5l5 5L19 7'};
+const P={back:'M15 5l-7 7 7 7',close:'M6 6l12 12M18 6L6 18',sound:'M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11',cube:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',warn:'M12 3.5L22 20H2zM12 10v4.5M12 17.3v.1',table:'M3 5h18v14H3zM3 10h18M9 5v14',play:'M8 5l11 7-11 7z',eye:'M2 12q10-15 20 0q-10 15-20 0zM12 9a3 3 0 1 0 .01 0z',pen:'M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5',tick:'M5 12.5l5 5L19 7'};
 const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const round=(n,label,cls='',act='')=>`<button class="round press ${cls}" aria-label="${label}" data-act="${act}">${icon(n)}</button>`;
 const title=(t,tag='h1')=>`<${tag} class="title" aria-label="${esc(t)}">${t.split(' ').map((w,i)=>`<span aria-hidden="true"><i style="--n:${i}">${esc(w)}</i></span>`).join(' ')}</${tag}>`;
@@ -46,11 +46,12 @@ const S={
   ${g.approved?'':'<p class="note">Draft. A lecturer must check this guide before you use it in the lab.</p>'}
   <button class="pre press" data-pre>${icon('pen')}<span><span class="h">Write your pre-lab</span><span class="mute s15">Procedure in passive, with a diagram for every step</span></span></button>
   <button class="pre press" data-exp>${icon('eye')}<span><span class="h">What to expect</span><span class="mute s15">A table of predictions, and why it happens</span></span></button>
-  <button class="pre press" data-vid>${icon('play')}<span><span class="h">Watch the experiment</span><span class="mute s15">Lab videos by matriculation lecturers, on YouTube</span></span></button>
+  <button class="pre press" data-vid>${icon('play')}<span><span class="h">Watch the experiment</span><span class="mute s15">Lab videos by matriculation lecturers, on YouTube</span></span></button>${g.sheet?`
+  <button class="pre press" data-res>${icon('table')}<span><span class="h">Record your results</span><span class="mute s15">Type your readings and see the working</span></span></button>`:''}
   <div class="kit"><h3>Set out</h3><div>${g.apparatus.map(a=>`<span>${esc(a)}</span>`).join('')}</div></div>${g.chemicals.length?`<div class="kit c"><h3>Chemicals</h3><div>${g.chemicals.map(a=>`<span>${esc(a)}</span>`).join('')}</div></div>`:''}
   <div><h3 style="font-size:21px;margin:22px 0 6px">Follow along</h3>${g.steps.length} steps, lab manual page ${g.page}</div></div></div><div class="foot"><button class="main" data-next><span></span></button></div>`);
   const fill=()=>{const d=mode==='DURING';setTab(e,d?1:0,d);$('[data-m]',e).textContent=d?'Do the real experiment. Steps with flames, flammable liquids or strong acid ask you to put the phone down.':'Get ready: see every step in AR and read the notes. No chemicals needed.';$('[data-next] span',e).textContent=d?'Check safety first':'Get ready'};
-  fill();e.onclick=ev=>{const t=ev.target.closest('[data-tab]');if(t){mode=+t.dataset.tab?'DURING':'BEFORE';store.set('mode',mode);fill()}else if(ev.target.closest('[data-pre]'))go(`g/${g.id}/pre`);else if(ev.target.closest('[data-exp]'))go(`g/${g.id}/expect`);else if(ev.target.closest('[data-vid]'))go(`g/${g.id}/videos`);else if(ev.target.closest('[data-next]'))go(`g/${g.id}/${mode==='BEFORE'?'ar':'safe'}`)};return e},
+  fill();e.onclick=ev=>{const t=ev.target.closest('[data-tab]');if(t){mode=+t.dataset.tab?'DURING':'BEFORE';store.set('mode',mode);fill()}else if(ev.target.closest('[data-pre]'))go(`g/${g.id}/pre`);else if(ev.target.closest('[data-exp]'))go(`g/${g.id}/expect`);else if(ev.target.closest('[data-vid]'))go(`g/${g.id}/videos`);else if(ev.target.closest('[data-res]'))go(`g/${g.id}/results`);else if(ev.target.closest('[data-next]'))go(`g/${g.id}/${mode==='BEFORE'?'ar':'safe'}`)};return e},
 
  pre(g){const e=el('fix',`<div class="top">${round('back','Back','m','back')}</div><div class="scroll"><div class="in">${title('Pre-lab')}<p class="mute" style="margin:6px 0 16px">${esc(g.title)}. ${g.course}, ${g.place}</p>
   <p class="note">Follow your lecturer’s instructions for the pre-lab. Check each step with your manual, and add the theory yourself.</p>
@@ -77,13 +78,42 @@ const S={
    const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&playsinline=1&rel=0`;f.title=b.getAttribute('aria-label').slice(5);f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.hidden=true;b.after(f);b.closest('.vid').classList.add('on')};
   e.leave=()=>e.querySelectorAll('iframe').forEach(f=>f.remove());return e},
 
+ /** Nobody can type a result here before agreeing that a browser can lose it. */
+ agree(g){const e=el('fix agree',`<div class="top">${round('back','Back','','back')}</div><div class="scroll"><div class="in"><div class="big">${icon('warn')}</div>${title('Your results can disappear')}
+  <p class="lead">Web AR saves your results only in this browser, on this device. You can lose them if:</p><ul><li>you clear your browser history or website data</li><li>you use a private tab</li><li>you do not open this website for about 7 days on an iPhone or iPad</li><li>you change your phone or your browser</li></ul>
+  <p class="lead"><b>Write your results in your lab book, and tap Copy results before you leave the lab.</b></p>
+  <button class="tick" role="checkbox" aria-checked="false"><i>${icon('tick')}</i><span>I understand and agree. If my results are lost, GuideKimia and its creator are not responsible.</span></button></div></div><div class="foot"><button class="main" data-ok disabled><span>Agree and continue</span></button></div>`);
+  const t=$('.tick',e),ok=$('[data-ok]',e);t.onclick=()=>{const on=t.getAttribute('aria-checked')!=='true';t.setAttribute('aria-checked',on);ok.disabled=!on};ok.onclick=()=>{store.set('agree','1');agreed=true;here=null;trail.pop();render()};return e},
+
+ results(g){if(!agreed&&store.get('agree')!=='1')return S.agree(g);
+  const sh=g.sheet,R=sh.runs,K='r_'+g.id,load=id=>{try{return JSON.parse(store.get('r_'+id))||{}}catch(x){return{}}};let v=load(g.id),sure=0;
+  const cell=(k,label,cls='')=>`<input class="${cls}" data-k="${k}" value="${esc(v[k]||'')}" aria-label="${esc(label)}" inputmode="decimal" autocomplete="off" enterkeyhint="next">`,row=(name,f)=>`<tr><th scope="row">${name}</th>${R.map((r,i)=>`<td>${f(i,r)}</td>`).join('')}</tr>`;
+  const e=el('fix',`<div class="top">${round('back','Back','m','back')}</div><div class="scroll"><div class="in">${title('Your results')}<p class="mute" style="margin:6px 0 16px">${esc(g.title)}. ${g.course}, ${g.place}</p>
+  <p class="warn"><span data-kept></span></p>
+  ${sh.fields.map(f=>`<div class="fld"><h3>${esc(f.label)}</h3><div>${cell(f.key,f.label+', '+f.unit,'wide')}<p><span class="h">${f.unit}</span><span class="mute s15">${esc(f.hint)}</span></p></div>${f.from?`<button class="vd press" data-from="${f.key}" hidden style="margin:8px 0 0"></button>`:''}</div>`).join('')}
+  ${R.length?`<h3 style="font-size:21px;margin:24px 0 10px">Burette readings, in mL</h3><table class="read"><thead><tr><td></td>${R.map(r=>`<th scope="col">${r}</th>`).join('')}</tr></thead><tbody>${sh.masses?row('Mass, g',(i,r)=>cell('w'+i,'Mass of metal, '+r)):''}${row('Final',(i,r)=>cell('f'+i,'Final reading, '+r))}${row('Initial',(i,r)=>cell('i'+i,'Initial reading, '+r))}${row('Used',i=>`<b data-v="${i}">–</b>`)}${R[0]==='Gross'?row('In the average',i=>i?`<button class="tick" role="checkbox" data-u="${i}" aria-checked="true" aria-label="Use run ${i} in the average"><i>${icon('tick')}</i></button>`:'<span class="mute s15">No</span>'):''}</tbody></table>`:''}
+  <div data-out aria-live="polite"></div>
+  <p class="mute" style="font-size:14px;margin:14px 0">Worked out with full numbers and shown to 4 significant figures. Check it yourself, and use the method your lecturer asks for.</p><button class="clr press" data-clear>Clear</button></div></div><div class="foot"><button class="main" data-copy><span>Copy results</span></button></div>`);
+  const fill=()=>{const o=Results.outcome(g,v),some=Object.keys(v).length>0;o.volumes.forEach((x,i)=>$(`[data-v="${i}"]`,e).textContent=x||'–');e.querySelectorAll('[data-u]').forEach(b=>b.setAttribute('aria-checked',v['u'+b.dataset.u]!=='0'));
+   for(const f of sh.fields)if(f.from){const b=$(`[data-from="${f.key}"]`,e),a=Results.outcome(guideOf(f.from),load(f.from)).answer;b.hidden=!a||a===v[f.key];b.dataset.a=a||'';b.textContent=`Use your answer, ${a} ${f.unit}`}
+   $('[data-out]',e).innerHTML=o.alerts.map(a=>`<p class="warn" style="margin-top:10px">${esc(a)}</p>`).join('')+(o.work.length?`<section class="part"><h2>Working</h2>${o.work.map(w=>`<div class="wk"><span class="mute s15">${esc(w[0])}</span><b>${esc(w[1]).replace(/ × 10(?=[⁰¹²³⁴⁵⁶⁷⁸⁹⁻])/g,'\u00a0×\u00a010').replace(/ (?=\S+$)/,'\u00a0')}</b></div>`).join('')}</section>`:'')+(o.answer!==null?`<div class="ans"><b>${esc(sh.answer)}</b><span class="h">${o.answer} ${sh.unit}</span></div>`:'<p class="mute s16" style="margin-top:20px">Fill in the numbers above. The working and the answer appear here.</p>');
+   $('[data-copy]',e).disabled=!some;const c=$('[data-clear]',e);c.hidden=!some;c.classList.toggle('sure',!!sure);c.textContent=sure?'Tap again to clear everything here':'Clear'};
+  const save=()=>{store.set(K,JSON.stringify(v));$('[data-kept]',e).textContent=store.get(K)===JSON.stringify(v)?'Saved only in this browser. It can be lost, so copy your results before you leave the lab.':'This browser is not saving your results. Copy them before you close this page.'};
+  const put=(k,x)=>{if(x)v[k]=x;else delete v[k];sure=0;save();fill()};
+  e.addEventListener('input',ev=>{const k=ev.target.dataset.k;if(!k)return;const c=Results.clean(ev.target.value);if(c!==ev.target.value)ev.target.value=c;put(k,c)});
+  e.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.dataset.k){const a=[...e.querySelectorAll('input')],n=a[a.indexOf(ev.target)+1];n?n.focus():ev.target.blur()}});
+  e.onclick=ev=>{const u=ev.target.closest('[data-u]'),f=ev.target.closest('[data-from]');if(u)put('u'+u.dataset.u,u.getAttribute('aria-checked')==='true'?'0':'');else if(f){$(`[data-k="${f.dataset.from}"]`,e).value=f.dataset.a;put(f.dataset.from,f.dataset.a)}
+   else if(ev.target.closest('[data-clear]')){if(sure){clearTimeout(sure);sure=0;v={};e.querySelectorAll('input').forEach(i=>i.value='');save();say('Cleared')}else sure=setTimeout(()=>{sure=0;fill()},4000);fill()}
+   else if(ev.target.closest('[data-copy]'))copy(Results.text(g,v)).then(ok=>say(ok?'Copied. Paste it into Notes, Word or WhatsApp.':'Could not copy. Take a screenshot instead.'))};
+  save();fill();return e},
+
  safe(g){const n=g.safety.length,e=el('fix',`<div class="liq" style="--c:var(--yel)"></div><div class="top over">${round('back','Back','m','back')}</div><div class="scroll over"><div class="in">${title('Ready and safe?')}<div style="height:14px"></div>${g.safety.map((t,i)=>`<button class="tick arr" style="--n:${i}" role="checkbox" aria-checked="false"><i>${icon('tick')}</i><span>${esc(t)}</span></button>`).join('')}<p class="warn" style="margin:14px 0">Your lecturer’s instructions always come first.</p></div></div><div class="foot over"><button class="main" data-next disabled><span></span></button></div>`);
   const fill=()=>{const d=e.querySelectorAll('[aria-checked=true]').length;$('.liq',e).style.setProperty('--f',d/n*90+'%');$('[data-next]',e).disabled=d<n;$('[data-next] span',e).textContent=d===n?'Start experiment':d?`${n-d} more to tick`:`Tick all ${n} to continue`};
   fill();e.onclick=ev=>{const t=ev.target.closest('.tick');if(t){t.setAttribute('aria-checked',t.getAttribute('aria-checked')!=='true');fill()}else if(ev.target.closest('[data-next]')){passed=g.id;go(`g/${g.id}/ar`)}};return e},
 
  done(g){const b=mode==='BEFORE',n=`${g.steps.length} of ${g.steps.length}`,rows=b?[['Steps read',n],['Read in your manual','Page '+g.page],['On lab day','Switch to During lab']]:[['Steps finished',n],['Next in your manual','Data sheet, page '+g.dataSheet],['Before you leave',g.chemicals.length?'Wash and return glassware':'Return the model set']];
-  const e=el('fix end',`<div class="liq" style="--c:var(--ora);transition-duration:2.2s"></div><div class="over in" style="width:100%">${title(b?'Ready for the lab':g.done)}<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div><div class="foot over"><button class="main" data-home><span>Back to home</span></button></div>`);
-  requestAnimationFrame(()=>setTimeout(()=>$('.liq',e).style.setProperty('--f','105%'),350));$('[data-home]',e).onclick=()=>home();return e},
+  const e=el('fix end',`<div class="liq" style="--c:var(--ora);transition-duration:2.2s"></div><div class="over in" style="width:100%">${title(b?'Ready for the lab':g.done)}<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div><div class="foot over">${!b&&g.sheet?`<button class="main" data-res style="background:#fff;color:var(--pur);margin-bottom:12px"><span>Record your results</span></button>`:''}<button class="main" data-home><span>Back to home</span></button></div>`);
+  requestAnimationFrame(()=>setTimeout(()=>$('.liq',e).style.setProperty('--f','105%'),350));$('[data-home]',e).onclick=()=>home();if($('[data-res]',e))$('[data-res]',e).onclick=()=>go(`g/${g.id}/results`);return e},
  ar};
 
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}}
@@ -99,7 +129,7 @@ function diagram(box,k){const COL=124,H=260,tags=k.t.slice().sort((a,b)=>b[2]-a[
  $('svg',pic).innerHTML=`<g fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round">${k.b?lines+shapes:shapes+lines}</g>`}
 
 // ---------- The guide itself, in AR or 3D ----------
-let passed=null;
+let passed=null,agreed=false;
 function ar(g){
  const n=g.steps.length;let step=saved(g),confirmed=false,flat=false,card='never',lastPose=null,help=false,started=false,stream=null,worker=null,busy=false,alive=true,raf=0,voice=false,wake=null,began=0,tag=[],timer={step:-1,end:0,done:false},beep=null,helped=false,asking=false;
  const e=el('ar',`<video playsinline muted aria-hidden="true"></video><canvas aria-hidden="true"></canvas><div class="tags"></div>
@@ -173,7 +203,7 @@ const scroller=e=>e&&($('.scroll',e)||e);
 function swap(h){trail.pop();location.replace(h)}
 function home(){if(location.hash==='#/'||!location.hash)return;swap('#/')}
 function render(){const h=location.hash||'#/';if(h===here)return;const[a,b,c]=h.replace(/^#\/?/,'').split('/');let e;const g=guideOf(b);
- if(a==='list')e=S.list(b);else if(a==='g'&&c==='pre')e=S.pre(g);else if(a==='g'&&c==='expect')e=S.expect(g);else if(a==='g'&&c==='videos')e=S.videos(g);else if(a==='g'&&c==='safe')e=S.safe(g);else if(a==='g'&&c==='ar'){if(mode==='DURING'&&passed!==g.id){location.replace(`#/g/${g.id}/safe`);return}e=S.ar(g)}else if(a==='g')e=S.detail(g);else if(a==='done'){passed=null;e=S.done(g)}else e=S.home();
+ if(a==='list')e=S.list(b);else if(a==='g'&&c==='pre')e=S.pre(g);else if(a==='g'&&c==='expect')e=S.expect(g);else if(a==='g'&&c==='videos')e=S.videos(g);else if(a==='g'&&c==='results'&&g.sheet)e=S.results(g);else if(a==='g'&&c==='safe')e=S.safe(g);else if(a==='g'&&c==='ar'){if(mode==='DURING'&&passed!==g.id){location.replace(`#/g/${g.id}/safe`);return}e=S.ar(g)}else if(a==='g')e=S.detail(g);else if(a==='done'){passed=null;e=S.done(g)}else e=S.home();
  const old=now,back=trail.length>1&&trail[trail.length-2]===h;if(old)spots[here]=scroller(old).scrollTop;if(back)trail.pop();else trail.push(h);here=h;now=e;app.querySelectorAll('.gone').forEach(x=>x.remove());
  e.style.setProperty('--x',touch[0]+'px');e.style.setProperty('--y',touch[1]+'px');if(old){if(old.leave)old.leave();old.classList.add('gone');old.inert=true}
  const slide=old&&!calm.matches;if(back&&old){app.prepend(e);old.style.setProperty('--x',innerWidth/2+'px');old.style.setProperty('--y',innerHeight+'px');if(slide)old.classList.add('shut')}else{app.append(e);if(slide){e.classList.add('grow');e.addEventListener('animationend',v=>{if(v.target===e)e.classList.remove('grow')})}}
