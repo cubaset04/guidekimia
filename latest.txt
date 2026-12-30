@@ -1,5 +1,6 @@
-code=17
-name=0.17
-title=The app tells you about updates
-new=A note on the home screen when a newer version is ready, with a download button
-new=It needs internet for a moment. Without internet, the app works as before
+code=18
+name=0.18
+title=Never miss an update
+new=A notification on your phone when a new version is ready
+new=The version number, and a button to check for updates, on the home screen
+new=It tells you when no update is available

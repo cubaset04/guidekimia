@@ -25,6 +25,8 @@ const tabs=(names,on,label)=>`<div class="tabs" role="group" aria-label="${label
 function setTab(r,i,odd){const t=$('.tabs',r);t.style.setProperty('--i',i);t.style.setProperty('--b',odd?'var(--pur)':'var(--yel)');t.style.setProperty('--t',odd?'#fff':'var(--pur)');t.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
 
 // ---------- Screens ----------
+const APP='0.18'; // the same as the Android app
+let seek=null; // asks the website for a newer version
 let fresh=false; // true when a newer version has been saved while this one is open
 const standalone=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -37,8 +39,9 @@ const S={
   ${apple&&!standalone()&&!store.get('tip')?`<div class="tip arr" style="--n:6"><div class="h">Keep it on your iPhone</div>In Safari, tap Share, then <b>Add to Home Screen</b>. It opens like an app and works without internet.<br><button data-tip>Hide this</button></div>`:''}
   <div class="tip arr" style="--n:7"><div class="h">You need the AR card</div><a href="../print/GuideKimia-cards-A4-black-white.pdf" style="color:inherit">Get the card to print</a>, or tap the cube button in a guide to use 3D without it.</div>
   <a class="site press" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0zM3 12h18M12 3q-8 9 0 18q8-9 0-18"/></svg><span><span class="h">Visit the website</span><br>Print the card, watch the videos, get the Android app</span></a>
+  <div class="tip ver"><div class="h">Version ${APP}</div><span data-status>${fresh?'An update is ready.':'Web AR updates by itself. You can also check now.'}</span><br><button data-check>${fresh?'Update now':'Check for updates'}</button></div>
   <p class="made"><span class="h">Created by Amirul Amrin</span><br>A student project, not an official Ministry of Education app.</p></div>`);
-  e.onclick=ev=>{const c=ev.target.closest('[data-c]');if(c)go('list/'+c.dataset.c);else if(ev.target.closest('[data-go]'))go('g/'+g.id+(mode==='BEFORE'?'/ar':'/safe'));else if(ev.target.closest('[data-fresh]'))location.reload();else if(ev.target.closest('[data-tip]')){store.set('tip',1);ev.target.closest('.tip').remove()}};return e},
+  e.onclick=ev=>{const c=ev.target.closest('[data-c]');if(c)go('list/'+c.dataset.c);else if(ev.target.closest('[data-go]'))go('g/'+g.id+(mode==='BEFORE'?'/ar':'/safe'));else if(ev.target.closest('[data-fresh]'))location.reload();else if(ev.target.closest('[data-check]')){if(fresh){location.reload();return}const b=ev.target.closest('[data-check]'),o=$('[data-status]',e);if(b.disabled)return;b.disabled=true;o.textContent='Looking for updates…';(seek?seek():Promise.resolve('This browser cannot check. Reload the page to get the newest version.')).then(t=>{b.disabled=false;if(fresh)b.textContent='Update now';o.textContent=t;say(t)})}else if(ev.target.closest('[data-tip]')){store.set('tip',1);ev.target.closest('.tip').remove()}};return e},
 
  list(code){let i=Math.max(0,courses.findIndex(c=>c.code===code));const e=el('fix',`<div class="top">${round('back','Back','m','back')}${tabs(courses.map(c=>c.code),i,'Course')}</div><div class="scroll"><div class="in"></div></div>`);
   const fill=()=>{const c=courses[i];$('.in',e).innerHTML=`${title(c.name)}<p class="mute" style="margin:6px 0 18px">${c.manual}</p>${c.experiments.map((x,n)=>`<section class="exp arr" style="--n:${n}"><header><b>${n+1}</b><div><h2>${esc(x.title)}</h2><span class="mute s15">Manual page ${x.page}</span></div></header>${x.guides.map(g=>`<button class="row press" data-g="${g.id}"><span><span class="h">${esc(g.title)}</span><span class="mute s15">${g.place.includes(', ')?g.place.split(', ')[1]+', ':''}${g.steps.length} steps</span></span>${g.approved?'':'<span class="draft">Draft</span>'}</button>`).join('')}</section>`).join('')}<div style="height:calc(24px + var(--sb))"></div>`;setTab(e,i,i%2)};
@@ -257,6 +260,6 @@ app.addEventListener('click',e=>{if(e.target.closest('[data-act=back]')){if(trai
 addEventListener('hashchange',render);addEventListener('resize',()=>now&&now.resize&&now.resize());
 render();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){const w=navigator.serviceWorker,had=!!w.controller;let last=Date.now();
- w.addEventListener('controllerchange',()=>{if(!had||fresh)return;fresh=true;const n=$('.up',now);if(n)n.hidden=false});
- w.register('sw.js').then(r=>addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-last>6e5){last=Date.now();r.update().catch(()=>{})}})).catch(()=>{})}
+ w.addEventListener('controllerchange',()=>{if(!had||fresh)return;fresh=true;const n=$('.up',now);if(n){n.hidden=false;$('[data-check]',now).textContent='Update now';$('[data-status]',now).textContent='An update is ready.'}});
+ w.register('sw.js').then(r=>{seek=async()=>{try{await r.update()}catch(x){return'Could not check. Connect to the internet, then try again.'}last=Date.now();if(r.installing||r.waiting)for(let i=0;i<60&&!fresh&&(r.installing||r.waiting||i<4);i++)await new Promise(k=>setTimeout(k,250));return fresh?'An update is ready.':r.installing||r.waiting?'Getting the update. It opens next time.':'No update available. You have the newest version.'};addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-last>6e5){last=Date.now();r.update().catch(()=>{})}})}).catch(()=>{})}
 })();
