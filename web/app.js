@@ -34,7 +34,8 @@ const S={
   ${courses.map((c,i)=>`<button class="course press arr ${i%2?'p':''}" style="--n:${2+i}" data-c="${c.code}"><span class="h">${c.code}</span><br>${c.name}${art(i%2)}<small>${c.experiments.length} experiments</small></button>`).join('')}
   ${apple&&!standalone()&&!store.get('tip')?`<div class="tip arr" style="--n:6"><div class="h">Keep it on your iPhone</div>In Safari, tap Share, then <b>Add to Home Screen</b>. It opens like an app and works without internet.<br><button data-tip>Hide this</button></div>`:''}
   <div class="tip arr" style="--n:7"><div class="h">You need the AR card</div><a href="../print/GuideKimia-cards-A4-black-white.pdf" style="color:inherit">Get the card to print</a>, or tap the cube button in a guide to use 3D without it.</div>
-  <p class="made">Created by <b>Amirul Amrin</b>. A student project, not an official Ministry of Education app. <a href="../">Website and Android app</a></p></div>`);
+  <a class="site press" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0zM3 12h18M12 3q-8 9 0 18q8-9 0-18"/></svg><span><span class="h">Visit the website</span><br>Print the card, watch the videos, get the Android app</span></a>
+  <p class="made"><span class="h">Created by Amirul Amrin</span><br>A student project, not an official Ministry of Education app.</p></div>`);
   e.onclick=ev=>{const c=ev.target.closest('[data-c]');if(c)go('list/'+c.dataset.c);else if(ev.target.closest('[data-go]'))go('g/'+g.id+(mode==='BEFORE'?'/ar':'/safe'));else if(ev.target.closest('[data-tip]')){store.set('tip',1);ev.target.closest('.tip').remove()}};return e},
 
  list(code){let i=Math.max(0,courses.findIndex(c=>c.code===code));const e=el('fix',`<div class="top">${round('back','Back','m','back')}${tabs(courses.map(c=>c.code),i,'Course')}</div><div class="scroll"><div class="in"></div></div>`);
