@@ -1,6 +1,4 @@
-code=18
-name=0.18
-title=Never miss an update
-new=A notification on your phone when a new version is ready
-new=The version number, and a button to check for updates, on the home screen
-new=It tells you when no update is available
+code=19
+name=0.19
+title=Chem AR (Lab Manual)
+new=The name Chem AR (Lab Manual) on the home screen

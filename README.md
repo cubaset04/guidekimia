@@ -5,7 +5,7 @@ A free Android app that shows the steps of matriculation Chemistry experiments (
 Created by **Amirul Amrin**.
 
 - Website: https://cubaset04.github.io/guidekimia/
-- Download the app: [GuideKimia 0.18](https://cubaset04.github.io/guidekimia/app/GuideKimia-0.18.apk)
+- Download the app: [GuideKimia 0.19](https://cubaset04.github.io/guidekimia/app/GuideKimia-0.19.apk)
 - Versions 0.6 and newer are in the [app](app) folder. Versions 0.1 to 0.5 are in the [old-versions](https://github.com/cubaset04/guidekimia/tree/old-versions) branch
 - iPhone and iPad: no app yet. Alternatively, use the web version, see [Web AR](https://cubaset04.github.io/guidekimia/web-ar/) (files in the [web](web) folder)
 - AR card and pamphlet to print: [print page](https://cubaset04.github.io/guidekimia/print/)
@@ -26,6 +26,7 @@ This repository holds the website, the web version and the app downloads, not th
 - `GuideKimia-0.8.apk`: `946e2019b33217d0ca67048b67e73b4997f33dfbbd9a4aebf8c635f6b9d41593`
 - `GuideKimia-0.9.apk`: `211ccee6c9450cfad9b36e6d09e7b2ba34c8ccfb203357f9ebc2244651c3682e`
 - `GuideKimia-0.11.apk`: `2a08691fd586a23b9f8eb38382b81a73c6f241ee8c2a042e39b79c0330671636`
+- `GuideKimia-0.19.apk`: `a0980fa748dde29ea0859b7b39ff409c032e339706ad780bc0bff2d85b60796e`
 - `GuideKimia-0.18.apk`: `e2538eeec1fbcb63ed92f8d4e12a1efbb94a872af2ff034ba2057dfa74cbd2bc`
 - `GuideKimia-0.17.apk`: `f8de5a5b7e2d434e545658de06e051b145b758fcb0e0eb17943e48636ec049d7`
 - `GuideKimia-0.16.apk`: `99f2339688500b830b7629e6e74b01a27ffc0039ede5d0ae36654ac88d412764`

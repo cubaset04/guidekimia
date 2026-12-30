@@ -25,14 +25,14 @@ const tabs=(names,on,label)=>`<div class="tabs" role="group" aria-label="${label
 function setTab(r,i,odd){const t=$('.tabs',r);t.style.setProperty('--i',i);t.style.setProperty('--b',odd?'var(--pur)':'var(--yel)');t.style.setProperty('--t',odd?'#fff':'var(--pur)');t.querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
 
 // ---------- Screens ----------
-const APP='0.18'; // the same as the Android app
+const APP='0.19'; // the same as the Android app
 let seek=null; // asks the website for a newer version
 let fresh=false; // true when a newer version has been saved while this one is open
 const standalone=()=>navigator.standalone===true||matchMedia('(display-mode:standalone)').matches;
 const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const S={
  home(){const g=guideOf(store.get('last')),s=saved(g),m=mode==='BEFORE'?'Before lab':'During lab';
-  const e=el('home',`<div class="in"><div class="brand">${logo}GuideKimia</div>${title('Which lab today?')}
+  const e=el('home',`<div class="in"><div class="brand">${logo}<span>GuideKimia<small>Chem AR (Lab Manual)</small></span></div>${title('Which lab today?')}
   <div class="tip up" ${fresh?'':'hidden'}><div class="h">Update ready</div>A newer version of GuideKimia is on this phone. Your saved results stay.<br><button data-fresh>Update now</button></div>
   <button class="resume press arr" style="--n:1" data-go><i style="--f:${Math.round((1-s/g.steps.length*.85)*100)}%"></i><span><span class="h">${esc(g.title)}</span><br><span class="mute s15">${s?`${m}, step ${s+1} of ${g.steps.length}`:`${g.course}, ${m.toLowerCase()}`}</span></span></button>
   ${courses.map((c,i)=>`<button class="course press arr ${i%2?'p':''}" style="--n:${2+i}" data-c="${c.code}"><span class="h">${c.code}</span><br>${c.name}${art(i%2)}<small>${c.experiments.length} experiments</small></button>`).join('')}
