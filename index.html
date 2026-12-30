@@ -202,13 +202,31 @@ details ul{padding-bottom:22px}
 .note{margin-top:22px;max-width:46em;color:var(--mute)}
 @media(max-width:760px){.lab .in{grid-template-columns:minmax(0,1fr)}.lab img{max-height:230px;margin-top:18px}}
 /* Phones only: two sections are hidden to keep the page short. Delete the next line to bring them back. */
-@media(max-width:760px){#how,#modes{display:none}#labs .lab:first-child{--mute:var(--pur);background:var(--ora)}#labs .lab:first-child *{opacity:1}}
+@media(max-width:760px){#how,#modes{display:none}}
+/* Phones only: each subject is one card that opens when it is tapped. */
+.tog,.ph{display:none}
+@media(max-width:760px){
+#labs{background:var(--ora);padding:36px var(--gap) 56px}.ph{display:block}
+#labs h2.ph{margin-bottom:20px}#labs p.ph{margin-top:22px;color:var(--pur);opacity:1;font-size:16px}#labs .lab p.note{display:none}
+.lab{padding:0;border-radius:24px;overflow:hidden}.lab+.lab{margin-top:12px}
+.lab .in{gap:0;grid-template-rows:auto 0fr;transition:grid-template-rows .4s var(--go)}.lab.on .in{grid-template-rows:auto 1fr}
+.lab .in>div:first-child{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr) 20px;grid-template-rows:auto auto;column-gap:16px;align-content:center;align-items:center;min-height:104px;padding:14px 20px 14px 16px}
+.lab .big{grid-column:2;font-size:36px;line-height:1;letter-spacing:-.04em;align-self:end}.lab .big+p{grid-column:2;margin-top:4px;font-size:16px;align-self:start}
+.lab .in>div:first-child>img,.lab figure{grid-column:1;grid-row:1/3;width:72px;height:72px;margin:0;padding:6px;border-radius:18px;object-fit:contain;background:#fff}.lab figure{background:var(--yel)}.lab figure img{width:100%;height:100%;object-fit:contain}
+.tog{display:block;position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;border-radius:24px}.tog:focus-visible{outline:4px solid var(--ora);outline-offset:-6px}
+.lab .in>div:first-child::after{content:"";grid-column:3;grid-row:1/3;width:20px;height:20px;background:linear-gradient(currentColor 0 0) 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50%/3px 100% no-repeat;transition:transform .35s var(--go)}.lab.on .in>div:first-child::after{transform:rotate(45deg)}
+.lab .in>div:last-child{min-height:0;overflow:hidden;visibility:hidden;padding:0 20px;transition:visibility .4s}.lab.on .in>div:last-child{visibility:visible}
+.lab summary{min-height:60px;padding:10px 0;font-size:20px;line-height:1.15}.lab details:last-child{border-bottom:0;margin-bottom:8px}.lab details li{padding:7px 0}.lab details ul{padding-bottom:16px}}
+@media(max-width:380px){.lab .in>div:first-child{grid-template-columns:64px minmax(0,1fr) 18px;column-gap:12px;padding:14px 16px 14px 14px;min-height:96px}.lab .in>div:first-child>img,.lab figure{width:64px;height:64px}.lab .big+p{font-size:14.5px;letter-spacing:-.01em}}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){.lab .in,.lab .in>div:last-child,.lab .in>div:first-child::after{transition:none}}
 </style>
 <section id="labs" aria-label="Experiments">
-<div class="lab y"><div class="in"><div><h2 class="big">DK014</h2><p>Chemistry 1, 4 experiments</p><img src="img/ch4.webp" data-move="img/ch4-move.webp" alt="3D model of methane from the app" width="300" height="281" loading="lazy"></div><div id="e1"></div></div></div>
-<div class="lab p"><div class="in"><div><h2 class="big">DK024</h2><p>Chemistry 2, 4 experiments</p><figure><img src="img/drops.webp" data-move="img/drops-move.webp" alt="A 3D dropper adding bromine to four test tubes, two wrapped in black paper" width="460" height="551" loading="lazy"></figure></div><div><div id="e2"></div></div></div></div>
-<div class="lab y"><div class="in"><div><h2 class="big">SK015</h2><p>Chemistry 1, 6 experiments</p><img src="img/pot.webp" alt="A 3D flask covered with foil, clamped in a beaker of water over a Bunsen burner" width="425" height="817" loading="lazy"></div><div id="e3"></div></div></div>
-<div class="lab p"><div class="in"><div><h2 class="big">SK025</h2><p>Chemistry 2, 6 experiments</p><figure><img src="img/cell.webp" alt="A 3D galvanic cell with two beakers, a salt bridge and a voltmeter" width="474" height="540" loading="lazy"></figure></div><div><div id="e4"></div><p class="note">Steps follow the Chemistry Laboratory Manuals DK014 &amp; DK024, 5th edition, and SK015 &amp; SK025, 13th edition (both 2022). Most guides are still drafts that a lecturer has not checked yet, and the app marks them “Draft”. In the lab, your lecturer and your manual always come first.</p></div></div></div>
+<h2 class="ph">Choose your subject</h2>
+<div class="lab y"><div class="in"><div><h2 class="big">DK014</h2><p>Chemistry 1, 4 experiments</p><img src="img/ch4.webp" data-move="img/ch4-move.webp" alt="3D model of methane from the app" width="300" height="281" loading="lazy"><button class="tog" type="button" aria-expanded="false" aria-controls="e1" aria-label="DK014 experiments"></button></div><div id="e1"></div></div></div>
+<div class="lab p"><div class="in"><div><h2 class="big">DK024</h2><p>Chemistry 2, 4 experiments</p><figure><img src="img/drops.webp" data-move="img/drops-move.webp" alt="A 3D dropper adding bromine to four test tubes, two wrapped in black paper" width="460" height="551" loading="lazy"></figure><button class="tog" type="button" aria-expanded="false" aria-controls="e2" aria-label="DK024 experiments"></button></div><div><div id="e2"></div></div></div></div>
+<div class="lab y"><div class="in"><div><h2 class="big">SK015</h2><p>Chemistry 1, 6 experiments</p><img src="img/pot.webp" alt="A 3D flask covered with foil, clamped in a beaker of water over a Bunsen burner" width="425" height="817" loading="lazy"><button class="tog" type="button" aria-expanded="false" aria-controls="e3" aria-label="SK015 experiments"></button></div><div id="e3"></div></div></div>
+<div class="lab p"><div class="in"><div><h2 class="big">SK025</h2><p>Chemistry 2, 6 experiments</p><figure><img src="img/cell.webp" alt="A 3D galvanic cell with two beakers, a salt bridge and a voltmeter" width="474" height="540" loading="lazy"></figure><button class="tog" type="button" aria-expanded="false" aria-controls="e4" aria-label="SK025 experiments"></button></div><div><div id="e4"></div><p class="note">Steps follow the Chemistry Laboratory Manuals DK014 &amp; DK024, 5th edition, and SK015 &amp; SK025, 13th edition (both 2022). Most guides are still drafts that a lecturer has not checked yet, and the app marks them “Draft”. In the lab, your lecturer and your manual always come first.</p></div></div></div>
+<p class="ph">Steps follow the Chemistry Laboratory Manuals DK014 &amp; DK024, 5th edition, and SK015 &amp; SK025, 13th edition (both 2022). Most guides are still drafts that a lecturer has not checked yet, and the app marks them “Draft”. In the lab, your lecturer and your manual always come first.</p>
 </section>
 
 <style>
@@ -391,9 +409,12 @@ const labs=[[['Density of water','Density of water, 5 steps'],['Standard solutio
 labs.forEach((l,i)=>$('e'+(i+1)).innerHTML=l.map(([t,...p],j)=>`<details${j===(i===0?1:0)?' open':''}><summary>${t}</summary><ul>${p.map(x=>{const[a,b]=x.split(', ');return`<li><b>${a}</b><span>${b}</span></li>`}).join('')}</ul></details>`).join(''));
 
 // The page is one titration: the burette empties and the last word fills as you reach the end.
+// Phones: one subject open at a time, and every experiment starts closed.
+if(matchMedia('(max-width:760px)').matches)document.querySelectorAll('#labs details').forEach(d=>d.open=false);
+document.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{const l=b.closest('.lab'),open=!l.classList.contains('on');document.querySelectorAll('.lab').forEach(x=>{const on=open&&x===l;x.classList.toggle('on',on);x.querySelector('.tog').setAttribute('aria-expanded',on)});if(open)setTimeout(()=>{const y=l.getBoundingClientRect().top;if(y<76)scrollBy({top:y-84,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})},420)});
 const purple=document.querySelector('.lab.p'),lis=[...document.querySelectorAll('#install li')];
 let t=0;const draw=()=>{t=0;const vh=innerHeight;
-if(!calm){const b=purple.getBoundingClientRect(),q=(vh-b.top)/(vh*.72);purple.style.clipPath=q>=1||q<=0?(q<=0?'circle(0 at 22% 0)':'none'):`circle(${Math.hypot(b.width,Math.min(b.height,vh))*1.05*q**1.5}px at 22% 0)`;
+if(!calm){const b=purple.getBoundingClientRect(),q=innerWidth<=760?1:(vh-b.top)/(vh*.72);purple.style.clipPath=q>=1||q<=0?(q<=0?'circle(0 at 22% 0)':'none'):`circle(${Math.hypot(b.width,Math.min(b.height,vh))*1.05*q**1.5}px at 22% 0)`;
 for(const l of lis){const c=l.getBoundingClientRect(),m=(vh*.72-c.top)/c.height;l.classList.toggle('off',m<0);l.style.setProperty('--f',Math.max(0,Math.min(1,m)).toFixed(3))}}
 const d=document.documentElement,k=Math.min(1,scrollY/Math.max(1,d.scrollHeight-innerHeight));$('lvl').setAttribute('y',3+190*k);$('lvl').setAttribute('height',197-190*k);
 const r=document.querySelector('.word').getBoundingClientRect(),f=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+90)));$('fill').setAttribute('transform',`translate(${f*140} ${190-150*f})`)};
