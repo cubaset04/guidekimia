@@ -1,0 +1,5 @@
+code=17
+name=0.17
+title=The app tells you about updates
+new=A note on the home screen when a newer version is ready, with a download button
+new=It needs internet for a moment. Without internet, the app works as before
