@@ -6,7 +6,7 @@ Created by **Amirul Amrin**.
 
 - Website: https://cubaset04.github.io/guidekimia/
 - Download the app: [GuideKimia 0.16](https://cubaset04.github.io/guidekimia/app/GuideKimia-0.16.apk)
-- Every version is in the [app](app) folder
+- Versions 0.6 and newer are in the [app](app) folder. Versions 0.1 to 0.5 are in the [old-versions](https://github.com/cubaset04/guidekimia/tree/old-versions) branch
 - iPhone and iPad: no app yet. Alternatively, use the web version, see [Web AR](https://cubaset04.github.io/guidekimia/web-ar/) (files in the [web](web) folder)
 - AR card and pamphlet to print: [print page](https://cubaset04.github.io/guidekimia/print/)
 
@@ -20,11 +20,6 @@ This repository holds the website, the web version and the app downloads, not th
 3. Commit both. The download buttons then use the new version by themselves.
 
 ## File check (SHA-256)
-- `GuideKimia-0.1.apk`: `50649ae41cfb73892bc3e2909e592065532b0e4f9de91989c1b6c87fa1869df2`
-- `GuideKimia-0.2.apk`: `ef9b61d4e416a197c305780e1423a59c1bdc1e0dc1379117f55c2fe4f5880035`
-- `GuideKimia-0.3.apk`: `63940949668c387f1e1f457e2f0ac6e88e9aeb966d8823193b1e9b60006bf2d2`
-- `GuideKimia-0.4.apk`: `aff466d8b5e4b5f727f93751420b87609f51447a8d0aa935f10031794dbe43e6`
-- `GuideKimia-0.5.apk`: `8b122ff3f56a0b8182a3e576fb8c45ab0b3da8863cc035d2f94e1ded5eac6dc7`
 - `GuideKimia-0.6.apk`: `88ae37f6f161a218111101259206cda38722bf6ac192481d3d49e6b8748af33d`
 - `GuideKimia-0.7.apk`: `e99dcb6fe7a76e650391e0bb03df2e0f76c1a30cf82d35e7a5d1827d9c1df378`
 - `GuideKimia-0.8.apk`: `946e2019b33217d0ca67048b67e73b4997f33dfbbd9a4aebf8c635f6b9d41593`

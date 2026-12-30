@@ -287,14 +287,16 @@ details ul{padding-bottom:22px}
 .old.shut{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--go),visibility 0s .5s}
 .old .hint{padding:0 0 26px;max-width:44em}
 #more{margin-top:6px;min-height:56px}
+.ghold{margin-top:20px}.ghold a{color:inherit;font-weight:700}
 #ask{padding-top:clamp(64px,9vw,136px)!important}
 @media(max-width:760px){.vers>li,#older>li{grid-template-columns:minmax(0,1fr);gap:16px}.vers .go,.old .go{justify-self:start}}
 </style>
 <section id="versions"><div class="in">
 <h2>All versions</h2>
 <ul class="vers" id="newest"><li><b>0.16</b><div><h3>Newest version</h3></div><a class="go s" href="app/GuideKimia-0.16.apk" download>Download, 55 MB</a></li></ul>
-<div class="old" id="old"><ul><li style="display:block;padding:0;border:0"><ul id="older"><li><a href="app/GuideKimia-0.15.apk" download>GuideKimia 0.15</a></li><li><a href="app/GuideKimia-0.14.apk" download>GuideKimia 0.14</a></li><li><a href="app/GuideKimia-0.13.apk" download>GuideKimia 0.13</a></li><li><a href="app/GuideKimia-0.12.apk" download>GuideKimia 0.12</a></li><li><a href="app/GuideKimia-0.11.apk" download>GuideKimia 0.11</a></li><li><a href="app/GuideKimia-0.10.apk" download>GuideKimia 0.10</a></li><li><a href="app/GuideKimia-0.9.apk" download>GuideKimia 0.9</a></li><li><a href="app/GuideKimia-0.8.apk" download>GuideKimia 0.8</a></li><li><a href="app/GuideKimia-0.7.apk" download>GuideKimia 0.7</a></li><li><a href="app/GuideKimia-0.6.apk" download>GuideKimia 0.6</a></li><li><a href="app/GuideKimia-0.5.apk" download>GuideKimia 0.5</a></li><li><a href="app/GuideKimia-0.4.apk" download>GuideKimia 0.4</a></li><li><a href="app/GuideKimia-0.3.apk" download>GuideKimia 0.3</a></li><li><a href="app/GuideKimia-0.2.apk" download>GuideKimia 0.2</a></li><li><a href="app/GuideKimia-0.1.apk" download>GuideKimia 0.1</a></li></ul></li><li class="hint" style="display:block;border:0">Older versions are kept so you can see how the app has grown. Use the newest one for your lab. To go back to an older one, uninstall the app first.</li></ul></div>
+<div class="old" id="old"><ul><li style="display:block;padding:0;border:0"><ul id="older"><li><a href="app/GuideKimia-0.15.apk" download>GuideKimia 0.15</a></li><li><a href="app/GuideKimia-0.14.apk" download>GuideKimia 0.14</a></li><li><a href="app/GuideKimia-0.13.apk" download>GuideKimia 0.13</a></li><li><a href="app/GuideKimia-0.12.apk" download>GuideKimia 0.12</a></li><li><a href="app/GuideKimia-0.11.apk" download>GuideKimia 0.11</a></li><li><a href="app/GuideKimia-0.10.apk" download>GuideKimia 0.10</a></li><li><a href="app/GuideKimia-0.9.apk" download>GuideKimia 0.9</a></li><li><a href="app/GuideKimia-0.8.apk" download>GuideKimia 0.8</a></li><li><a href="app/GuideKimia-0.7.apk" download>GuideKimia 0.7</a></li><li><a href="app/GuideKimia-0.6.apk" download>GuideKimia 0.6</a></li></ul></li><li class="hint" style="display:block;border:0">Older versions are kept so you can see how the app has grown. Use the newest one for your lab. To go back to an older one, uninstall the app first.</li></ul></div>
 <button class="go" id="more" type="button" aria-expanded="true" aria-controls="old">Hide older versions</button>
+<p class="ghold">Looking for versions 0.1 to 0.5? They are kept <a href="https://github.com/cubaset04/guidekimia/tree/old-versions" target="_blank" rel="noopener">on GitHub</a>.</p>
 </div></section>
 
 <style>
@@ -361,11 +363,6 @@ const VERSIONS=[
 {v:'0.8',date:'29 December 2026',file:'app/GuideKimia-0.8.apk',size:'54 MB',title:'What to expect',new:['A table of predicted observations for every guide','A section on why it happens, with the equations','Copy the table with an empty column for your own results']},
 {v:'0.7',date:'29 December 2026',file:'app/GuideKimia-0.7.apk',size:'54 MB',title:'The 3D stays on your screen',new:['Once the card is found, the 3D stays, even if the camera loses the card','Point at the card again and the 3D goes back to its place','Short waiting times now show seconds']},
 {v:'0.6',date:'29 December 2026',file:'app/GuideKimia-0.6.apk',size:'54 MB',title:'SK015 and SK025 added',new:['12 more experiments in 29 guides, from the SK015 and SK025 manual','A passive pre-lab and a diagram for every new step','New 3D apparatus, such as a crucible, a calorimeter, a pH meter and a galvanic cell']},
-{v:'0.5',date:'29 December 2026',file:'app/GuideKimia-0.5.apk',size:'54 MB',title:'Density pre-lab completed',new:['The full passive procedure for Density of water, with no gaps to fill in','A clearer reminder to follow your lecturer’s instructions']},
-{v:'0.4',date:'29 December 2026',file:'app/GuideKimia-0.4.apk',size:'54 MB',title:'Pre-lab write-ups',new:['The procedure for every guide in passive sentences, for your lab book','A “View diagram” button with a labelled drawing for each step','Copy the whole write-up with one tap']},
-{v:'0.3',date:'29 December 2026',file:'app/GuideKimia-0.3.apk',size:'54 MB',title:'Before lab and During lab',new:['Switch between getting ready and doing the real experiment','3D scenes on every step, with a Bunsen burner and burning dishes','“Put the phone down” shows only during the lab']},
-{v:'0.2',date:'29 December 2026',file:'app/GuideKimia-0.2.apk',size:'54 MB',title:'All 8 experiments',new:['17 more guides, for DK014 and DK024','Spinning 3D molecules and timers for waiting steps','Extra safety ticks for each experiment']},
-{v:'0.1',date:'29 December 2026',file:'app/GuideKimia-0.1.apk',size:'54 MB',title:'The first release',new:['Acid titration in 12 steps, DK014 Experiment 2, Part B','AR with one printed card','“Why?” notes, a safety checklist and steps read aloud']},
 ];
 const $=i=>document.getElementById(i);
 for(const a of document.querySelectorAll('[data-get]')){a.href=VERSIONS[0].file;a.addEventListener('click',()=>{$('soon').textContent='Your download is starting. When it finishes, open the file to install it.'})}
